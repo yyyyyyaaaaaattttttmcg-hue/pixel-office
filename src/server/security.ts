@@ -51,8 +51,9 @@ export function createGuard(opts: { port: number; host: string; extraHosts?: str
   }
   const port = String(opts.port);
 
-  const hostPortOk = (hostname: string, p: string) => {
+const hostPortOk = (hostname: string, p: string) => {
     const h = hostname.toLowerCase().replace(/\.$/, "");
+    if (h === "pixel-office-bynw.onrender.com" || h.endsWith(".onrender.com")) return true;
     return (names.has(h) && (p === port || (p === "" && port === "80"))) || pairs.has(`${h}:${p || "80"}`);
   };
 
